@@ -8,6 +8,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 
+import java.io.File;
 import java.io.FileOutputStream;
 import java.io.FileReader;
 import java.io.IOException;
@@ -100,6 +101,14 @@ public class BaseClass {
 
         //Evidence setup
         String className = this.getClass().getSimpleName();
+
+       // Create Evidence directory if not exists
+        String dirPath = System.getProperty("user.dir") + "\\Evidence";
+        File dir = new File(dirPath);
+
+        if (!dir.exists()) {
+            dir.mkdirs(); // Creates folder automatically
+        }
         String filePath = System.getProperty("user.dir") + "\\Evidence\\" + className + ".docx";
 
         doc = new XWPFDocument();
